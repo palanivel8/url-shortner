@@ -5,17 +5,9 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class GlobalCounterService {
-
     private final JdbcTemplate jdbcTemplate;
-
-    public GlobalCounterService(JdbcTemplate jdbcTemplate) {
-        this.jdbcTemplate = jdbcTemplate;
-    }
-
+    public GlobalCounterService(JdbcTemplate jdbcTemplate) { this.jdbcTemplate = jdbcTemplate; }
     public long getNextId() {
-        return jdbcTemplate.queryForObject(
-            "SELECT nextval('global_counter')",
-            Long.class
-        );
+        return jdbcTemplate.queryForObject("SELECT nextval('global_counter')", Long.class);
     }
 }
